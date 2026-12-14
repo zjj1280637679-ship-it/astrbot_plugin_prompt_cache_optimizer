@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+cache/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.jsonl.*
+*.log
+local_*.js

@@ -1,0 +1,12 @@
+name: astrbot_plugin_prompt_cache_optimizer
+display_name: "记忆保鲜盒"
+desc: 对标 DeepSeek Harness 前缀缓存设计：确定性排序工具与 Schema、自动下沉动态 system_prompt 尾段、监控超大工具返回，并在每次对话日志输出缓存命中率与变动归因（零 LLM 工具占用）。
+version: "1.0.0"
+author: "zjj1280637679-ship-it"
+repo: "https://github.com/zjj1280637679-ship-it/astrbot_plugin_prompt_cache_optimizer"
+astrbot_version: ">=4.29.4"
+tags:
+  - llm
+  - cache
+  - optimizer
+  - performance

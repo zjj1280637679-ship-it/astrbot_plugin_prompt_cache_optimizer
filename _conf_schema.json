@@ -1,0 +1,88 @@
+{
+  "enabled": {
+    "description": "【总闸】启用缓存优化与命中监控",
+    "hint": "零 LLM 工具占用：自动稳定前缀结构并在日志输出每轮缓存命中率。",
+    "obvious_hint": true,
+    "type": "bool",
+    "default": true
+  },
+  "sort_tools_deterministically": {
+    "description": "【前缀护航】确定性排序工具与 Schema",
+    "hint": "消除插件加载/热重载造成的工具顺序抖动，避免 KV Cache 雪崩失效。",
+    "type": "bool",
+    "default": true
+  },
+  "stabilize_volatile_system_prompt": {
+    "description": "【前缀护航】动态 system_prompt 尾段下沉",
+    "hint": "把其他插件动态追加到系统提示词末尾的易变文本自动下沉到用户尾段，保护 Node-0 前缀稳定。",
+    "type": "bool",
+    "default": true
+  },
+  "tool_result_warn_chars": {
+    "description": "【日志诊断】超大工具返回告警阈值（字符）",
+    "hint": "单次工具结果超过该字数时输出日志告警，提醒防止提前触发上下文压缩（默认 8192）。",
+    "type": "int",
+    "default": 8192
+  },
+  "show_prefix_diff": {
+    "description": "【日志诊断】输出前缀变动归因",
+    "hint": "日志中标注 首次 / 稳定 / 工具增删 / system_prompt变动，方便定位掉缓存原因。",
+    "type": "bool",
+    "default": true
+  },
+  "show_cumulative_stats": {
+    "description": "【日志诊断】附带累计命中率",
+    "hint": "在每轮日志末尾附带自启动以来的全局累计缓存命中率。",
+    "type": "bool",
+    "default": true
+  },
+  "show_latency_ms": {
+    "description": "【日志诊断】附带本轮请求耗时",
+    "hint": "在日志中输出 LLM 端到端响应毫秒数。",
+    "type": "bool",
+    "default": true
+  },
+  "enable_cache_heartbeat": {
+    "description": "【保活心跳】启用 200K+ 大上下文保活心跳",
+    "hint": "当超大上下文会话空闲接近服务端 LRU 淘汰下界（约 6h）时，发一轮极短保活续命缓存。",
+    "obvious_hint": true,
+    "type": "bool",
+    "default": true
+  },
+  "heartbeat_min_tokens": {
+    "description": "【保活心跳】触发保活最小上下文（Tokens）",
+    "hint": "仅超过该输入 Token 规模的会话才启用保活，避免浪费小会话（默认 200000）。",
+    "type": "int",
+    "default": 200000
+  },
+  "heartbeat_idle_hours": {
+    "description": "【保活心跳】空闲触发间隔（小时）",
+    "hint": "推荐 5.5 小时，稳卡在 DeepSeek 6 小时实测下界之前。",
+    "type": "float",
+    "default": 5.5
+  },
+  "heartbeat_max_consecutive": {
+    "description": "【保活心跳】无人互动最大连续保活次数",
+    "hint": "默认 2 次（覆盖约 11 小时整夜），避免给死群无限续命。",
+    "type": "int",
+    "default": 2
+  },
+  "heartbeat_allow_daytime_chime": {
+    "description": "【保活心跳】白天允许顺便扫群插一句",
+    "hint": "白天清醒时段若群里有新消息，保活时允许 AI 视情况自然接一句（不想插嘴则静默）。",
+    "type": "bool",
+    "default": true
+  },
+  "heartbeat_day_start_hour": {
+    "description": "【保活心跳】白天冒泡起始小时（0-23）",
+    "hint": "默认 8 点起允许白天顺便扫群冒泡。",
+    "type": "int",
+    "default": 8
+  },
+  "heartbeat_day_end_hour": {
+    "description": "【保活心跳】白天冒泡结束小时（0-23）",
+    "hint": "默认 23 点（23:59 后进入深夜纯静默保活，绝不打扰群友）。",
+    "type": "int",
+    "default": 23
+  }
+}
